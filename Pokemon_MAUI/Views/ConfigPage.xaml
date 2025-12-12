@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Pokemon_MAUI.Views.ConfigPage"
+             Title="Configuración Inicial">
+    <!-- Root Grid for Layering -->
+    <Grid>
+        <!-- 1. Background Layer -->
+        <Grid>
+            <Image Aspect="AspectFill" HorizontalOptions="Fill" VerticalOptions="Fill">
+                <Image.Source>
+                    <OnPlatform x:TypeArguments="ImageSource">
+                        <On Platform="Android,iOS,MacCatalyst" Value="app_background"/>
+                        <On Platform="WinUI" Value="app_background.jpg"/>
+                    </OnPlatform>
+                </Image.Source>
+            </Image>
+            <BoxView Color="Black" Opacity="0.6"/>
+            
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#0F2027" Offset="0.0" />
+                    <GradientStop Color="#203A43" Offset="0.5" />
+                    <GradientStop Color="#2C5364" Offset="1.0" />
+                </LinearGradientBrush>
+            </Grid.Background>
+        </Grid>
+
+        <!-- 2. Content Layer -->
+        <VerticalStackLayout Spacing="25" VerticalOptions="Center" Padding="30">
+            <!-- Title -->
+            <Label Text="Configuración Inicial" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{StaticResource PrimaryDarkText}" Margin="0,0,0,10"/>
+
+            <!-- Options Card -->
+            <Border Stroke="{StaticResource Gray400}" StrokeThickness="1" BackgroundColor="White" Padding="20" HorizontalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20"/>
+                </Border.StrokeShape>
+                
+                <VerticalStackLayout Spacing="20" WidthRequest="300">
+                    <Label Text="Selecciona el modo de persistencia:" FontSize="16" HorizontalOptions="Center" TextColor="Gray"/>
+                    
+                    <Button Text="Memoria (CSV)" 
+                            Clicked="OnMemoryClicked"
+                            BackgroundColor="{StaticResource Primary}" 
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            HeightRequest="60"
+                            CornerRadius="30"/>
+
+                    <Button Text="Base de Datos (MySQL)" 
+                            Clicked="OnDatabaseClicked"
+                            BackgroundColor="{StaticResource Secondary}" 
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            HeightRequest="60"
+                            CornerRadius="30"/>
+                </VerticalStackLayout>
+            </Border>
+            
+            <ActivityIndicator x:Name="LoadingSpinner" IsRunning="False" IsVisible="False" Color="White"/>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

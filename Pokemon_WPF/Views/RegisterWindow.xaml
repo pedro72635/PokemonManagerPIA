@@ -1,0 +1,61 @@
+<Window x:Class="Pokemon_WPF.Views.RegisterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Registro de Entrenador" Height="500" Width="400"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#2D3436">
+    
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+        </Style>
+        <Style TargetType="TextBox">
+             <Setter Property="Background" Value="#10FFFFFF"/>
+             <Setter Property="Foreground" Value="White"/>
+             <Setter Property="BorderBrush" Value="#30FFFFFF"/>
+             <Setter Property="Padding" Value="5"/>
+        </Style>
+         <Style TargetType="PasswordBox">
+             <Setter Property="Background" Value="#10FFFFFF"/>
+             <Setter Property="Foreground" Value="White"/>
+             <Setter Property="BorderBrush" Value="#30FFFFFF"/>
+             <Setter Property="Padding" Value="5"/>
+        </Style>
+        <Style TargetType="ComboBox">
+             <Setter Property="Padding" Value="5"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <StackPanel VerticalAlignment="Center" Margin="30">
+            <Image Source="/Pokemon_WPF;component/Resources/Images/pokemon.png" Height="80" Margin="0,0,0,20"/>
+            
+            <TextBlock Text="NUEVA CUENTA" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,30"/>
+
+            <TextBlock Text="Usuario"/>
+            <TextBox x:Name="UserEntry" Margin="0,5,0,15"/>
+
+            <TextBlock Text="Contraseña"/>
+            <PasswordBox x:Name="PassEntry" Margin="0,5,0,15"/>
+
+            <TextBlock Text="Rol de Acceso"/>
+            <ComboBox x:Name="RoleCombo" Margin="0,5,0,25" SelectedIndex="0">
+                <ComboBoxItem Content="User" IsSelected="True"/>
+                <ComboBoxItem Content="Admin"/>
+            </ComboBox>
+
+            <Button Content="CREAR CUENTA" Click="OnRegisterClicked" Height="40" Background="#0984E3" Foreground="White" FontWeight="Bold" BorderThickness="0">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="5"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+            
+            <TextBlock x:Name="StatusLabel" Foreground="#FF7675" Margin="0,15,0,0" TextWrapping="Wrap" HorizontalAlignment="Center"/>
+
+        </StackPanel>
+    </Grid>
+</Window>

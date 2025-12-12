@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Pokemon_MAUI.Views.McpChatPage"
+             Title="Agente AI"
+             BackgroundColor="#f5f5f5">
+
+    <Grid ColumnDefinitions="400, *" Padding="20" ColumnSpacing="25">
+        
+        <!-- LEFT COLUMN: CHAT INTERFACE (Glassmorphism Card) -->
+        <Border Grid.Column="0" StrokeThickness="0" BackgroundColor="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" StrokeShape="RoundRectangle 20">
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,10" Radius="20" Opacity="0.1"/>
+            </Border.Shadow>
+            
+            <Grid RowDefinitions="Auto, *, Auto" RowSpacing="15" Padding="20">
+                <!-- Header -->
+                <Label Text="AI Assistant" Style="{StaticResource HeaderTitle}" FontSize="24" HorizontalOptions="Center"/>
+                
+                <!-- Chat History -->
+                <CollectionView Grid.Row="1" ItemsSource="{Binding ChatMessages}" SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Padding="0,5">
+                                <!-- User Message (Right) -->
+                                <Border IsVisible="{Binding IsUser}" 
+                                        HorizontalOptions="End" 
+                                        Padding="15,10" 
+                                        StrokeShape="RoundRectangle 18,18,0,18"
+                                        StrokeThickness="0"
+                                        MaximumWidthRequest="320">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="{StaticResource Primary}" Offset="0.1"/>
+                                            <GradientStop Color="{StaticResource PrimaryLight}" Offset="1.0"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <Label Text="{Binding Text}" TextColor="White" FontSize="15" FontFamily="OpenSansRegular"/>
+                                </Border>
+
+                                <!-- AI Message (Left) -->
+                                <Border IsVisible="{Binding IsAi}" 
+                                        HorizontalOptions="Start" 
+                                        Padding="15,10" 
+                                        StrokeShape="RoundRectangle 18,18,18,0"
+                                        StrokeThickness="0"
+                                        BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                                        MaximumWidthRequest="320">
+                                    <Label Text="{Binding Text}" TextColor="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}" FontSize="15" FontFamily="OpenSansRegular"/>
+                                </Border>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- Input Area -->
+                <Grid Grid.Row="2" ColumnDefinitions="*, Auto" ColumnSpacing="10">
+                    <Border Grid.Column="0" Stroke="{StaticResource Gray200}" StrokeThickness="1" StrokeShape="RoundRectangle 25" Padding="15,0" HeightRequest="50" BackgroundColor="{AppThemeBinding Light={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}">
+                        <Entry x:Name="ChatInput" 
+                               Placeholder="Ask anything..." 
+                               TextColor="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource White}}"
+                               BackgroundColor="Transparent"
+                               ReturnCommand="{Binding SendCommand}"
+                               VerticalOptions="Center"/>
+                    </Border>
+                    
+                    <Button Grid.Column="1" 
+                            Text="➤" 
+                            Command="{Binding SendCommand}" 
+                            BackgroundColor="{StaticResource Primary}" 
+                            TextColor="White" 
+                            CornerRadius="25" 
+                            WidthRequest="50" 
+                            HeightRequest="50"
+                            Padding="0"
+                            FontSize="20"/>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- RIGHT COLUMN: DATA RESULTS -->
+        <Grid Grid.Column="1" RowDefinitions="Auto, *">
+            <Label Text="Live Data" Style="{StaticResource HeaderTitle}" TextColor="Black" FontSize="24" Margin="0,0,0,15" HorizontalOptions="Start"/>
+            
+            <Border Grid.Row="1" StrokeThickness="0" StrokeShape="RoundRectangle 15" BackgroundColor="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" Padding="0">
+                 <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,5" Radius="15" Opacity="0.05"/>
+                </Border.Shadow>
+                
+                <CollectionView x:Name="DataList" ItemsSource="{Binding DataResults}" EmptyView="No data loaded...">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Padding="15" ColumnDefinitions="Auto, *" ColumnSpacing="15">
+                                <!-- ID Badge -->
+                                <Border StrokeShape="RoundRectangle 10" BackgroundColor="{StaticResource Primary}" WidthRequest="50" HeightRequest="50" VerticalOptions="Center">
+                                    <Label Text="{Binding Id}" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                </Border>
+                                
+                                <!-- Info -->
+                                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="16" TextColor="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}"/>
+                                    <Grid ColumnDefinitions="Auto, Auto" ColumnSpacing="10">
+                                        <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}" StrokeShape="RoundRectangle 5" Padding="8,2">
+                                            <Label Text="{Binding Type1}" FontSize="12" TextColor="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource White}}"/>
+                                        </Border>
+                                        <Label Text="{Binding Legendary, StringFormat='Legendary: {0}'}" IsVisible="{Binding Legendary}" TextColor="{StaticResource Accent}" FontSize="12" FontAttributes="Bold" VerticalOptions="Center" Grid.Column="1"/>
+                                    </Grid>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Border>
+            
+            <!-- Loading Indicator Overlay -->
+            <ActivityIndicator Grid.Row="1" x:Name="AiLoader" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="{StaticResource Primary}" VerticalOptions="Center" HorizontalOptions="Center" Scale="2"/>
+        </Grid>
+    </Grid>
+</ContentPage>

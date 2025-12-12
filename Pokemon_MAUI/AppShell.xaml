@@ -1,0 +1,20 @@
+<Shell
+    x:Class="Pokemon_MAUI.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:Pokemon_MAUI.Views"
+    Title="Poké-Assistant"
+    BackgroundColor="{StaticResource Primary}"
+    ForegroundColor="White"
+    TitleColor="White">
+
+    <TabBar>
+        <Tab Title="Explore">
+            <ShellContent ContentTemplate="{DataTemplate views:ManualPage}" />
+        </Tab>
+        <Tab Title="AI Chat">
+            <ShellContent ContentTemplate="{DataTemplate views:McpChatPage}" />
+        </Tab>
+    </TabBar>
+
+</Shell>

@@ -1,0 +1,58 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- PREMIUM POKETECH PALETTE -->
+    <Color x:Key="Primary">#FF3B30</Color>
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
+
+    <Color x:Key="PrimaryDark">#D62828</Color>
+    <SolidColorBrush x:Key="PrimaryDarkBrush" Color="{StaticResource PrimaryDark}"/>
+
+    <Color x:Key="PrimaryLight">#FF6B6B</Color>
+    <SolidColorBrush x:Key="PrimaryLightBrush" Color="{StaticResource PrimaryLight}"/>
+
+    <Color x:Key="Secondary">#007AFF</Color>
+    <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>
+
+    <Color x:Key="SecondaryDark">#0056D2</Color>
+    <SolidColorBrush x:Key="SecondaryDarkBrush" Color="{StaticResource SecondaryDark}"/>
+
+    <Color x:Key="SecondaryLight">#5AC8FA</Color>
+    <SolidColorBrush x:Key="SecondaryLightBrush" Color="{StaticResource SecondaryLight}"/>
+
+    <Color x:Key="Accent">#FFCC00</Color>
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource Accent}"/>
+
+    <!-- UI Surfaces -->
+    <Color x:Key="BackgroundLight">#F2F2F7</Color>
+    <SolidColorBrush x:Key="BackgroundLightBrush" Color="{StaticResource BackgroundLight}"/>
+
+    <Color x:Key="BackgroundDark">#1C1C1E</Color>
+    <SolidColorBrush x:Key="BackgroundDarkBrush" Color="{StaticResource BackgroundDark}"/>
+
+    <Color x:Key="SurfaceLight">#FFFFFF</Color>
+    <SolidColorBrush x:Key="SurfaceLightBrush" Color="{StaticResource SurfaceLight}"/>
+
+    <Color x:Key="SurfaceDark">#2C2C2E</Color>
+    <SolidColorBrush x:Key="SurfaceDarkBrush" Color="{StaticResource SurfaceDark}"/>
+
+    <!-- Text -->
+    <Color x:Key="TextLight">#000000</Color>
+    <SolidColorBrush x:Key="TextLightBrush" Color="{StaticResource TextLight}"/>
+
+    <Color x:Key="TextDark">#FFFFFF</Color>
+    <SolidColorBrush x:Key="TextDarkBrush" Color="{StaticResource TextDark}"/>
+
+    <Color x:Key="SubTextLight">#8E8E93</Color>
+    <SolidColorBrush x:Key="SubTextLightBrush" Color="{StaticResource SubTextLight}"/>
+
+    <Color x:Key="SubTextDark">#98989D</Color>
+    <SolidColorBrush x:Key="SubTextDarkBrush" Color="{StaticResource SubTextDark}"/>
+
+    <LinearGradientBrush x:Key="TechDarkGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#0F2027" Offset="0.0" />
+        <GradientStop Color="#203A43" Offset="0.5" />
+        <GradientStop Color="#2C5364" Offset="1.0" />
+    </LinearGradientBrush>
+    
+</ResourceDictionary>

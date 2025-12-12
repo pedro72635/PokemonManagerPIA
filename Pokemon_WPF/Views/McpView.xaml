@@ -1,0 +1,149 @@
+<UserControl x:Class="Pokemon_WPF.Views.McpView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="1000">
+
+    <UserControl.Resources>
+        <Style x:Key="RoundedButtonTemplate" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="20">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+         <Style x:Key="CenteredCell" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+             <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style x:Key="BoldCell" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+             <Setter Property="Foreground" Value="White"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Background="{StaticResource BackgroundDarkBrush}">
+        <Grid.ColumnDefinitions>
+             <ColumnDefinition Width="400"/> <!-- Chat -->
+             <ColumnDefinition Width="*"/>   <!-- Data -->
+        </Grid.ColumnDefinitions>
+
+         <!-- Left: Chat Panel -->
+        <Border Grid.Column="0" Background="#1C1C1E" BorderBrush="#333" BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="AGENTE MCP" Foreground="White" FontWeight="Bold" Margin="20" FontSize="18"/>
+
+                <!-- History -->
+                <ListView Grid.Row="1" x:Name="ChatList" Background="Transparent" BorderThickness="0" Margin="10">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <!-- Message Bubble Logic -->
+                            <Border Background="{Binding BgColor}" CornerRadius="10" Padding="10" Margin="5" HorizontalAlignment="{Binding Alignment}" MaxWidth="280">
+                                <TextBlock Text="{Binding Text}" Foreground="{Binding TextColor}" TextWrapping="Wrap"/>
+                            </Border>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                    <ListView.ItemContainerStyle>
+                         <Style TargetType="ListViewItem">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="Focusable" Value="False"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListViewItem">
+                                        <ContentPresenter/>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                </ListView>
+
+                <!-- Input -->
+                <Grid Grid.Row="2" Margin="10,0,10,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <TextBox x:Name="ChatInput" Background="#2C2C2E" Foreground="White" BorderThickness="0" Padding="10" KeyUp="OnInputKeyUp"/>
+                    <Button Grid.Column="1" Content="➤" Click="OnSendClicked" 
+                            Background="{StaticResource PrimaryBrush}" Foreground="White" Width="40" Margin="10,0,0,0"
+                            Style="{StaticResource RoundedButtonTemplate}"/>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Right: Data Panel -->
+        <Grid Grid.Column="1" Margin="20">
+            <TextBlock Text="RESULTADOS EN VIVO" Foreground="#8E8E93" FontWeight="Bold" VerticalAlignment="Top"/>
+            
+            <DataGrid x:Name="ResultsGrid" Margin="0,30,0,0" AutoGenerateColumns="False" 
+                      Background="Transparent" RowBackground="#2C2C2E" AlternatingRowBackground="#1C1C1E" Foreground="White"
+                      BorderThickness="0" HeadersVisibility="Column" GridLinesVisibility="None" RowHeight="40"
+                      CanUserAddRows="False" IsReadOnly="True">
+                <DataGrid.Resources>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#2C2C2E"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="Padding" Value="10,0"/>
+                        <Setter Property="Height" Value="30"/>
+                        <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                        <Setter Property="BorderBrush" Value="#444"/>
+                    </Style>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="DataGridCell">
+                                    <Border Padding="5" BorderBrush="Transparent" BorderThickness="0" Background="Transparent" SnapsToDevicePixels="True">
+                                        <ContentPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                         <Style.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="#33007AFF"/>
+                                <Setter Property="BorderBrush" Value="Transparent"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.Resources>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50" ElementStyle="{StaticResource CenteredCell}"/>
+                    <DataGridTextColumn Header="NOMBRE" Binding="{Binding Name}" Width="120" ElementStyle="{StaticResource BoldCell}"/>
+                    <DataGridTextColumn Header="TIPO 1" Binding="{Binding Type1}" Width="80"/>
+                    <DataGridTextColumn Header="TIPO 2" Binding="{Binding Type2}" Width="80"/>
+                    <DataGridTextColumn Header="TOTAL" Binding="{Binding Total}" Width="60"/>
+                    <DataGridTextColumn Header="HP" Binding="{Binding HP}" Width="50"/>
+                    <DataGridTextColumn Header="ATK" Binding="{Binding Attack}" Width="50"/>
+                    <DataGridTextColumn Header="DEF" Binding="{Binding Defense}" Width="50"/>
+                    <DataGridTextColumn Header="SPA" Binding="{Binding SpAtk}" Width="50"/>
+                    <DataGridTextColumn Header="SPD" Binding="{Binding SpDef}" Width="50"/>
+                    <DataGridTextColumn Header="VEL" Binding="{Binding Speed}" Width="50"/>
+                    <DataGridTextColumn Header="GEN" Binding="{Binding Generation}" Width="40"/>
+                    <DataGridCheckBoxColumn Header="LEGENDARIO" Binding="{Binding Legendary}" Width="80"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            
+            <!-- Loader -->
+            <TextBlock x:Name="Loader" Text="Procesando..." Foreground="{StaticResource PrimaryLightBrush}" 
+                       HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16" Visibility="Collapsed"/>
+        </Grid>
+    </Grid>
+</UserControl>

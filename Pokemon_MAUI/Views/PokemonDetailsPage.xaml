@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Pokemon_MAUI.Views.PokemonDetailsPage"
+             Title="Detalles del Pokemon"
+             BackgroundColor="{StaticResource Secondary}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Frame CornerRadius="10" BackgroundColor="White" Padding="20" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{Binding Name}" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource PrimaryDarkText}" HorizontalOptions="Center"/>
+                    <Label Text="{Binding Id, StringFormat='#{0}'}" FontSize="16" TextColor="Gray" HorizontalOptions="Center"/>
+                    
+                    <BoxView HeightRequest="1" Color="{StaticResource Gray400}"/>
+                    
+                    <Grid RowDefinitions="Auto, Auto, Auto, Auto" ColumnDefinitions="*, *" RowSpacing="10">
+                        <Label Grid.Row="0" Grid.Column="0" Text="Tipo 1:" FontAttributes="Bold" TextColor="{StaticResource PrimaryDark}"/>
+                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding Type1}" TextColor="Black"/>
+                        
+                        <Label Grid.Row="1" Grid.Column="0" Text="Tipo 2:" FontAttributes="Bold" TextColor="{StaticResource PrimaryDark}"/>
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding Type2}" TextColor="Black"/>
+                        
+                        <Label Grid.Row="2" Grid.Column="0" Text="Generación:" FontAttributes="Bold" TextColor="{StaticResource PrimaryDark}"/>
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding Generation}" TextColor="Black"/>
+                        
+                        <Label Grid.Row="3" Grid.Column="0" Text="Legendario:" FontAttributes="Bold" TextColor="{StaticResource PrimaryDark}"/>
+                        <Label Grid.Row="3" Grid.Column="1" Text="{Binding Legendary}" TextColor="Black"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame CornerRadius="10" BackgroundColor="White" Padding="20" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Estadísticas" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource PrimaryDarkText}"/>
+                    <BoxView HeightRequest="1" Color="{StaticResource Gray400}"/>
+                    
+                    <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto" ColumnDefinitions="*, Auto" RowSpacing="5">
+                        <Label Grid.Row="0" Grid.Column="0" Text="Total:" FontAttributes="Bold"/>
+                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding Total}"/>
+
+                        <Label Grid.Row="1" Grid.Column="0" Text="HP:"/>
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding HP}"/>
+
+                        <Label Grid.Row="2" Grid.Column="0" Text="Ataque:"/>
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding Attack}"/>
+
+                        <Label Grid.Row="3" Grid.Column="0" Text="Defensa:"/>
+                        <Label Grid.Row="3" Grid.Column="1" Text="{Binding Defense}"/>
+
+                        <Label Grid.Row="4" Grid.Column="0" Text="Sp. Atk:"/>
+                        <Label Grid.Row="4" Grid.Column="1" Text="{Binding SpAtk}"/>
+
+                        <Label Grid.Row="5" Grid.Column="0" Text="Sp. Def:"/>
+                        <Label Grid.Row="5" Grid.Column="1" Text="{Binding SpDef}"/>
+                        
+                        <Label Grid.Row="6" Grid.Column="0" Text="Velocidad:"/>
+                        <Label Grid.Row="6" Grid.Column="1" Text="{Binding Speed}"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <VerticalStackLayout Spacing="10">
+                <Button x:Name="EditBtn" Text="✏️ Modificar (Admin)" Clicked="OnEditClicked" BackgroundColor="{StaticResource Primary}" TextColor="{StaticResource PrimaryDarkText}" IsVisible="False"/>
+                <Button x:Name="DeleteBtn" Text="🗑️ Borrar (Admin)" Clicked="OnDeleteClicked" BackgroundColor="Red" TextColor="White" IsVisible="False"/>
+                <Button Text="Cerrar" Clicked="OnCloseClicked" BackgroundColor="{StaticResource Gray400}"/>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

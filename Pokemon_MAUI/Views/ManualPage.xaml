@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Pokemon_MAUI.Views.ManualPage"
+             Title="Gestión Manual">
+    
+    <Grid RowDefinitions="Auto, *, Auto" Padding="10" RowSpacing="10">
+        
+        <!-- Top Controls Section -->
+        <VerticalStackLayout Grid.Row="0" Spacing="10" Padding="0,0,0,10">
+            <!-- 1. Header: Title (Left) + Nav Buttons (Right) -->
+            <Grid ColumnDefinitions="*, Auto">
+                <Label Text="Pokedex Manager" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource PrimaryDarkText}" VerticalOptions="Center"/>
+                
+                <HorizontalStackLayout Grid.Column="1" Spacing="5">
+                    <Button Text="⚙️ Datos" Clicked="OnConfigClicked" BackgroundColor="{StaticResource Secondary}" TextColor="Black" HeightRequest="40" CornerRadius="20" FontSize="12" Padding="10,0"/>
+                    <Button Text="🚪 Salir" Clicked="OnLogoutClicked" BackgroundColor="#FFCDD2" TextColor="Red" BorderColor="Red" BorderWidth="1" HeightRequest="40" CornerRadius="20" FontSize="12" Padding="10,0"/>
+                </HorizontalStackLayout>
+            </Grid>
+
+            <!-- 2. Search Bar -->
+            <Entry x:Name="SearchEntry" Placeholder="Buscar por ID o Nombre..." HeightRequest="45" BackgroundColor="White" TextColor="Black"/>
+
+            <!-- 3. Action Buttons Row -->
+            <Grid ColumnDefinitions="Auto, Auto, *, Auto">
+                <Button Grid.Column="0" Text="BUSCAR" Clicked="OnSearchClicked" BackgroundColor="{StaticResource Primary}" TextColor="White" FontAttributes="Bold" HeightRequest="40" CornerRadius="20" Margin="0,0,5,0"/>
+                <Button Grid.Column="1" Text="RECARGAR" Clicked="OnReloadClicked" BackgroundColor="{StaticResource Accent}" TextColor="Black" FontAttributes="Bold" HeightRequest="40" CornerRadius="20"/>
+                
+                <!-- Create Button (Right Aligned) -->
+                <Button Grid.Column="2" x:Name="ImportBtn" Text="📥 IMPORTAR" Clicked="OnImportClicked" IsVisible="{Binding IsAdmin}" BackgroundColor="{StaticResource Secondary}" TextColor="Black" FontAttributes="Bold" HeightRequest="40" CornerRadius="20" HorizontalOptions="End" Margin="0,0,10,0"/>
+                <Button Grid.Column="3" Text="➕ NUEVO" Clicked="OnCreateClicked" IsVisible="{Binding IsAdmin}" BackgroundColor="{StaticResource Primary}" TextColor="White" FontAttributes="Bold" HeightRequest="40" CornerRadius="20" HorizontalOptions="End"/>
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- Loading Spinner Overlay -->
+        <ActivityIndicator Grid.Row="1" x:Name="ListLoader" IsRunning="False" IsVisible="False" Color="{StaticResource Primary}" HorizontalOptions="Center" VerticalOptions="Center" ZIndex="99"/>
+
+        <!-- CollectionView for Infinite Scroll -->
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Pokemons}"
+                        RemainingItemsThreshold="5"
+                        RemainingItemsThresholdReached="OnThresholdReached"
+                        ItemsUpdatingScrollMode="KeepScrollOffset">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="0,5">
+                         <Border Stroke="{StaticResource Primary}" StrokeThickness="2" BackgroundColor="White" Padding="15" Margin="5,0" StrokeShape="RoundRectangle 15">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnItemTapped"/>
+                            </Border.GestureRecognizers>
+                            
+                            <VerticalStackLayout Spacing="10">
+                                <!-- Header (Always Visible) -->
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="{Binding Pokemon.Name}" FontAttributes="Bold" FontSize="20" TextColor="Black"/>
+                                        <Label Text="{Binding Pokemon.Id, StringFormat='ID: {0}'}" TextColor="Black" FontSize="12"/>
+                                    </VerticalStackLayout>
+                                    <HorizontalStackLayout Grid.Column="1" Spacing="5" VerticalOptions="Start">
+                                        <Label Text="{Binding Pokemon.Type1}" TextColor="Black" FontAttributes="Bold"/>
+                                        <Label Text="{Binding ArrowIcon}" TextColor="Black"/>
+                                    </HorizontalStackLayout>
+                                </Grid>
+
+                                <!-- Expanded Content -->
+                                <VerticalStackLayout IsVisible="{Binding IsExpanded}" Spacing="10">
+                                    <BoxView HeightRequest="1" Color="Black"/>
+
+                                    <!-- Stats -->
+                                    <Grid ColumnDefinitions="*, *, *, *" RowDefinitions="Auto, Auto, Auto" RowSpacing="5">
+                                        <Label Grid.Row="0" Grid.Column="0" Text="{Binding Pokemon.Total, StringFormat='Tot: {0}'}" TextColor="Black" FontSize="11"/>
+                                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding Pokemon.HP, StringFormat='HP: {0}'}" TextColor="Black" FontSize="11"/>
+                                        <Label Grid.Row="0" Grid.Column="2" Text="{Binding Pokemon.Attack, StringFormat='Atk: {0}'}" TextColor="Black" FontSize="11"/>
+                                        <Label Grid.Row="0" Grid.Column="3" Text="{Binding Pokemon.Defense, StringFormat='Def: {0}'}" TextColor="Black" FontSize="11"/>
+                                        
+                                        <Label Grid.Row="1" Grid.Column="0" Text="{Binding Pokemon.SpAtk, StringFormat='SpA: {0}'}" TextColor="Black" FontSize="11"/>
+                                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding Pokemon.SpDef, StringFormat='SpD: {0}'}" TextColor="Black" FontSize="11"/>
+                                        <Label Grid.Row="1" Grid.Column="2" Text="{Binding Pokemon.Speed, StringFormat='Spd: {0}'}" TextColor="Black" FontSize="11"/>
+                                        <Label Grid.Row="1" Grid.Column="3" Text="{Binding Pokemon.Generation, StringFormat='Gen: {0}'}" TextColor="Black" FontSize="11"/>
+                                        
+                                        <!-- Legendary Status -->
+                                        <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4" 
+                                               Text="{Binding LegendaryDisplay, StringFormat='🏆 ¿Es Legendario?: {0}'}" 
+                                               TextColor="Black" FontAttributes="Bold" FontSize="12" 
+                                               HorizontalOptions="Center"/>
+                                    </Grid>
+
+                                    <BoxView HeightRequest="1" Color="Black"/>
+
+                                    <!-- Actions (Protected) -->
+                                    <HorizontalStackLayout HorizontalOptions="End" Spacing="15" IsVisible="{Binding IsAdmin}">
+                                        <Button Text="✏️" 
+                                                Clicked="OnEditClicked" 
+                                                CommandParameter="{Binding .}"
+                                                BackgroundColor="{StaticResource Primary}" 
+                                                TextColor="Black" 
+                                                WidthRequest="50" HeightRequest="40"
+                                                CornerRadius="20"/>
+                                        
+                                        <Button Text="❌" 
+                                                Clicked="OnDeleteClicked" 
+                                                CommandParameter="{Binding .}"
+                                                BackgroundColor="#FFCDD2" 
+                                                TextColor="Red" 
+                                                BorderColor="Red" BorderWidth="1"
+                                                WidthRequest="50" HeightRequest="40"
+                                                CornerRadius="20"/>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.Footer>
+                <StackLayout Orientation="Horizontal" 
+                             HorizontalOptions="Center" 
+                             Padding="10" 
+                             Spacing="10" 
+                             IsVisible="{Binding IsLoadingMore}">
+                    <ActivityIndicator IsRunning="True" Color="{StaticResource Primary}" HeightRequest="20" WidthRequest="20"/>
+                    <Label Text="Cargando más..." VerticalOptions="Center" TextColor="Gray" FontSize="12"/>
+                </StackLayout>
+            </CollectionView.Footer>
+        </CollectionView>
+    </Grid>
+</ContentPage>
