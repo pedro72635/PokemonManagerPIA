@@ -20,7 +20,6 @@ namespace Pokemon_Infrastructure.Data
             {
                 entity.HasKey(e => e.Id);
                 entity.Property(e => e.Name).IsRequired();
-                // Map other properties if needed, but convention should work for most
             });
         }
     }
